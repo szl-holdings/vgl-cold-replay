@@ -35,6 +35,12 @@ local output paths and credentials are never printed.
 | Independent digest recomputation — the Lean receipts' embedded `receipt_sha256` recomputed by code that shares nothing with the estate emitters | A6, 10.2, 10.4 | **3/3 REPRODUCED — recipe: SHA-256 over the receipt minus the digest field, canonicalized sort_keys=True with default separators. The recipe is undeclared in the receipt bodies, so the tool searches for it; future receipts should declare canon profile + algorithm** |
 | Public inventory snapshot — GitHub org public repos + HF org public models/datasets/spaces | C1 (population freeze) | MEASURED, with snapshot sha256 |
 
+The historical fixture manifest and both battery receipts are pinned to a specific Hub
+revision. The fixture set must match the published package checksum before any file
+counts toward the result. Missing battery measurements yield `NOT_RUN`. The inventory
+follows public pagination to the end on each provider. A failed provider yields
+`PARTIAL` or `NOT_RUN`, so the replay reports `REVIEW` for an incomplete census.
+
 ## Honest corrections, on the record (clause 10.2: supersede, never edit)
 
 - The sprint's independent-replay receipt of 17 Nov (wink-observatory-data

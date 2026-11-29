@@ -3,14 +3,14 @@ name: Offline receipt preservation contract
 on:
   pull_request:
     paths:
-      - "vgl_cold_replay/replay.py"
-      - "tests/test_receipt_preservation.py"
+      - "vgl_cold_replay/**"
+      - "tests/**"
       - ".github/workflows/offline-receipt-contract.yml"
   push:
     branches: [main]
     paths:
-      - "vgl_cold_replay/replay.py"
-      - "tests/test_receipt_preservation.py"
+      - "vgl_cold_replay/**"
+      - "tests/**"
       - ".github/workflows/offline-receipt-contract.yml"
 
 permissions:
@@ -34,4 +34,4 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
-          python -B -m unittest discover -s tests -p 'test_receipt_preservation.py' -v
+          python -B -m unittest discover -s tests -p 'test_*.py' -v
