@@ -1,17 +1,10 @@
 name: Offline receipt preservation contract
 
 on:
+  # Required matrix contexts must be emitted even for metadata-only changes.
   pull_request:
-    paths:
-      - "vgl_cold_replay/**"
-      - "tests/**"
-      - ".github/workflows/offline-receipt-contract.yml"
   push:
     branches: [main]
-    paths:
-      - "vgl_cold_replay/**"
-      - "tests/**"
-      - ".github/workflows/offline-receipt-contract.yml"
 
 permissions:
   contents: read
