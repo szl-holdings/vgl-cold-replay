@@ -9,7 +9,20 @@ including the Vidal-Gadea Lab as the independent outside party for protocol
 clause B1 — from public artifacts alone, with no member access, no tokens, and
 no secrets. Fail closed: a check that cannot run is NOT_RUN, never passed.
 
+## Scope and data boundary
+
+The kit uses live public artifacts with anonymous access only and requires no member access, tokens, or secrets. Clinical scope is UNKNOWN; no non-clinical designation, patient-data rule, or PHI rule is stated.
+
 ## Run it
+
+## What this is NOT
+
+- It does not establish model quality, honesty, or biological validity.
+- A check that cannot run is NOT_RUN, never passed; missing battery measurements also yield NOT_RUN.
+- A failed inventory provider yields PARTIAL or NOT_RUN, and an incomplete census produces REVIEW.
+- The printed SHA-256 checksum is not a digital signature.
+- The Lean digest recipe is undeclared in the receipt bodies, so a verifier must search for it.
+- `battery_admissible: false` is reported as coded, never as a pass.
 
 ```bash
 python3 -m vgl_cold_replay.replay --skip-inventory   # core checks, ~1 min, anonymous
